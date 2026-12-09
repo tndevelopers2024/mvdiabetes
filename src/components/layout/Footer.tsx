@@ -165,11 +165,9 @@ export default function Footer() {
                 {/* Bottom Bar */}
                 <div className="border-t border-white/10">
                     <div className="container-site flex flex-col sm:flex-row items-center justify-between py-5 gap-3">
-                        <div className="text-xs text-white/40 flex flex-col xl:flex-row items-center gap-1 xl:gap-1.5 text-center xl:text-left">
-                            <span>© {new Date().getFullYear()} {siteConfig.fullName}. All Rights Reserved.</span>
-                            <span className="hidden xl:inline">|</span>
-                            <span>Designed and Developed by <a href="https://efficienza.in/" target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white transition-colors">Efficienza&reg;</a></span>
-                        </div>
+                        <p className="text-xs text-white/40 text-center sm:text-left">
+                            © {new Date().getFullYear()} {siteConfig.fullName}. All Rights Reserved.
+                        </p>
                         <div className="flex items-center gap-4">
                             <Link href="/privacy-policy" className="text-xs text-white/40 hover:text-white/70 transition-colors">Privacy Policy</Link>
                             <Link href="/terms-and-condition" className="text-xs text-white/40 hover:text-white/70 transition-colors">Terms</Link>

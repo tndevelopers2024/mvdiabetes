@@ -69,6 +69,9 @@ interface FormState {
     age: string;
     gender: string;
     consent: boolean;
+    doctor?: string;
+    packageSlug?: string;
+    checkupSlug?: string;
 }
 
 export default function AppointmentForm() {
@@ -81,6 +84,7 @@ export default function AppointmentForm() {
     const [form, setForm] = useState<FormState>({
         appointmentType: '', location: '', appointmentDate1: '', appointmentDate2: '',
         patientName: '', phone: '', email: '', age: '', gender: '', consent: false,
+        doctor: '', packageSlug: '', checkupSlug: '',
     });
 
     // Pre-populate from URL query params
@@ -104,6 +108,7 @@ export default function AppointmentForm() {
                     updates.location = matchedBranch ? matchedBranch.shortName.replace(/ \(.*\)/, '') : loc;
                 }
                 updates.appointmentType = 'consultation';
+                updates.doctor = doc.name;
             }
         }
         if (packageSlug) {
@@ -111,10 +116,12 @@ export default function AppointmentForm() {
             if (pkg) {
                 updates.appointmentType = 'package';
                 updates.location = pkg.location;
+                updates.packageSlug = pkg.name;
             }
         }
         if (checkupSlug) {
             updates.appointmentType = 'checkup';
+            updates.checkupSlug = checkupSlug;
         }
         if (serviceSlug) {
             updates.appointmentType = 'consultation';
@@ -185,6 +192,7 @@ export default function AppointmentForm() {
                     date: form.appointmentDate1,
                     date2: form.appointmentDate2,
                     type: form.appointmentType,
+                    ...(form.doctor ? { doctor: form.doctor } : {}),
                 });
                 router.push(`/thank-you?${p.toString()}`);
             } else if (data.errors) {
@@ -262,7 +270,7 @@ export default function AppointmentForm() {
                             </div>
                         </div>
 
-                        <div className="p-5 sm:p-6 flex flex-col gap-4">
+                        <form onSubmit={e => { e.preventDefault(); submit(); }} className="p-5 sm:p-6 flex flex-col gap-4">
                             {/* Service */}
                             <div id="appointmentType-field">
                                 <FieldLabel required htmlFor="appointmentType">What would you like to book?</FieldLabel>
@@ -315,6 +323,34 @@ export default function AppointmentForm() {
                                 </div>
                                 <FieldError message={errors.appointmentType} />
                             </div>
+
+                            {form.packageSlug && (
+                                <div className="flex items-center gap-2 p-3 rounded-xl bg-primary/5 border border-primary/20 text-xs font-semibold text-primary">
+                                    <Package size={15} className="shrink-0" />
+                                    <span>Selected Package: <strong className="text-text-primary">{form.packageSlug}</strong></span>
+                                </div>
+                            )}
+
+                            {form.appointmentType === 'consultation' && (
+                                <div id="doctor-field">
+                                    <FieldLabel htmlFor="doctor" hint="Optional">Preferred Doctor / Specialist</FieldLabel>
+                                    <div className="relative">
+                                        <User size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" />
+                                        <select
+                                            id="doctor"
+                                            value={form.doctor || ''}
+                                            onChange={e => update('doctor', e.target.value)}
+                                            className={`${inputClass} pl-9 pr-8 appearance-none cursor-pointer truncate ${form.doctor ? '' : 'text-text-secondary'}`}
+                                        >
+                                            <option value="">Any available specialist</option>
+                                            {doctors.filter(d => d.appointmentEnabled).map(d => (
+                                                <option key={d.id} value={d.name}>{d.name} — {d.specialty}</option>
+                                            ))}
+                                        </select>
+                                        <ChevronDown size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none" />
+                                    </div>
+                                </div>
+                            )}
 
                             {/* Location + dates */}
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -372,7 +408,12 @@ export default function AppointmentForm() {
                                     <div className={`flex h-11 rounded-xl border bg-white overflow-hidden transition-all hover:border-primary/40 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 ${fieldBorder(!!errors.phone)}`}>
                                         <span className="inline-flex items-center px-3 text-sm font-bold text-text-secondary bg-surface-muted border-r border-border select-none">+91</span>
                                         <input id="phone" type="tel" inputMode="numeric" autoComplete="tel-national" value={form.phone} placeholder="98765 43210" maxLength={10}
-                                            onChange={e => update('phone', e.target.value.replace(/\D/g, ''))}
+                                            onChange={e => {
+                                                let val = e.target.value.replace(/\D/g, '');
+                                                if (val.startsWith('91') && val.length > 10) val = val.slice(2);
+                                                else if (val.startsWith('0') && val.length > 10) val = val.slice(1);
+                                                update('phone', val.slice(0, 10));
+                                            }}
                                             className="flex-1 min-w-0 px-3 text-sm font-medium tracking-wide text-text-primary placeholder:text-text-secondary/60 bg-transparent outline-none" />
                                     </div>
                                     <FieldError message={errors.phone} />
@@ -443,7 +484,7 @@ export default function AppointmentForm() {
                             )}
 
                             <div>
-                                <button type="button" onClick={submit} disabled={submitting}
+                                <button type="submit" disabled={submitting}
                                     className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-secondary text-text-primary font-bold text-base hover:bg-[#ebae12] hover:-translate-y-0.5 transition-all duration-300 shadow-lg shadow-secondary/30 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0">
                                     {submitting ? <><Loader2 size={18} className="animate-spin" /> Submitting…</> : <><Check size={18} strokeWidth={2.5} /> Request Appointment</>}
                                 </button>
@@ -457,7 +498,7 @@ export default function AppointmentForm() {
                                     </a>
                                 </div>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>

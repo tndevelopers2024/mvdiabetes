@@ -21,18 +21,28 @@ import { isSheetsConfigured, appendRow } from './google-sheets';
  */
 
 export function isMailConfigured(): boolean {
-    return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+    return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
 let transporter: ReturnType<typeof nodemailer.createTransport> | null = null;
+let transporterKey = '';
 function getTransporter() {
-    if (!transporter) {
-        const port = Number(process.env.SMTP_PORT || 465);
+    const host = process.env.SMTP_HOST || 'smtp.hostinger.com';
+    const port = Number(process.env.SMTP_PORT || (host === 'smtp.hostinger.com' || host === 'smtp.gmail.com' ? 465 : 587));
+    const user = process.env.SMTP_USER;
+    const pass = host === 'smtp.gmail.com' ? process.env.SMTP_PASS?.replace(/\s+/g, '') : process.env.SMTP_PASS;
+    const nextKey = `${host}|${port}|${user || ''}|${pass || ''}`;
+
+    if (!transporter || transporterKey !== nextKey) {
+        transporterKey = nextKey;
         transporter = nodemailer.createTransport({
-            host: process.env.SMTP_HOST,
+            host,
             port,
             secure: port === 465,
-            auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+            auth: {
+                user,
+                pass,
+            },
         });
     }
     return transporter;
@@ -53,21 +63,32 @@ export interface Notification {
 }
 
 export async function sendNotification({ kind, subject, fields, replyTo }: Notification) {
-    const to = (kind === 'appointment' ? process.env.APPOINTMENTS_TO : process.env.CONTACT_TO) || siteConfig.email;
+    const defaultRecipient = kind === 'appointment' ? 'drvijay_admin@mvdiabetes.com' : siteConfig.email;
+    const to = (kind === 'appointment' ? process.env.APPOINTMENTS_TO : process.env.CONTACT_TO) || defaultRecipient;
     const rows = fields.filter((f): f is [string, string] => Boolean(f[1]));
     const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
     const html = `
-        <h2 style="font-family:Arial,sans-serif;color:#03427f;margin:0 0 12px">${escapeHtml(subject)}</h2>
-        <table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">
-            ${rows.map(([k, v]) => `
-            <tr>
-                <td style="padding:6px 16px 6px 0;color:#5a6474;vertical-align:top;white-space:nowrap">${escapeHtml(k)}</td>
-                <td style="padding:6px 0;color:#1a1a1a">${escapeHtml(v).replace(/\n/g, '<br>')}</td>
-            </tr>`).join('')}
-        </table>`;
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #ffffff;">
+            <div style="background: linear-gradient(135deg, #03427f, #022b54); padding: 24px; color: #ffffff; text-align: center;">
+                <h2 style="margin: 0; font-size: 20px; font-weight: bold; letter-spacing: -0.5px;">${escapeHtml(subject)}</h2>
+                <p style="margin: 6px 0 0; font-size: 13px; color: #cbd5e1;">MV Hospital for Diabetes &amp; Prof. M. Viswanathan DRC</p>
+            </div>
+            <div style="padding: 24px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                    ${rows.map(([k, v]) => `
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 10px 12px 10px 0; color: #64748b; font-weight: 600; width: 38%; vertical-align: top;">${escapeHtml(k)}</td>
+                        <td style="padding: 10px 0; color: #0f172a; font-weight: 500;">${escapeHtml(v).replace(/\n/g, '<br>')}</td>
+                    </tr>`).join('')}
+                </table>
+            </div>
+            <div style="background-color: #f8fafc; padding: 16px 24px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; text-align: center;">
+                This notification was sent to <strong>${escapeHtml(to)}</strong> from the MV Diabetes Online Appointment Booking portal.
+            </div>
+        </div>`;
 
     await getTransporter().sendMail({
-        from: process.env.MAIL_FROM || process.env.SMTP_USER,
+        from: process.env.MAIL_FROM || process.env.SMTP_USER || `MV Diabetes <${to}>`,
         to,
         subject: oneLine(subject),
         text,

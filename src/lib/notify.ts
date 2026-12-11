@@ -51,6 +51,38 @@ function getTransporter() {
 /** Strips line breaks so user input can't inject extra mail headers. */
 const oneLine = (v: string) => v.replace(/[\r\n]+/g, ' ').trim();
 
+const EMAIL_PATTERN = /[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+/;
+
+/**
+ * Ensures the `From` field always contains a valid sender email address.
+ * If `MAIL_FROM` is set to only a display name (without an email address),
+ * Nodemailer falls back to `Reply-To` as the SMTP envelope sender, which
+ * Hostinger rejects with `553 5.7.1 Sender address rejected: not owned by user`.
+ */
+function resolveFromAddress(
+    mailFrom: string | undefined,
+    smtpUser: string | undefined,
+    fallbackAddress: string,
+): string | { name: string; address: string } {
+    const trimmedFrom = mailFrom ? oneLine(mailFrom) : '';
+    const trimmedUser = smtpUser ? oneLine(smtpUser) : '';
+
+    if (trimmedFrom) {
+        if (EMAIL_PATTERN.test(trimmedFrom)) {
+            return trimmedFrom;
+        }
+        if (trimmedUser) {
+            return { name: trimmedFrom, address: trimmedUser };
+        }
+    }
+
+    if (trimmedUser) {
+        return trimmedUser;
+    }
+
+    return `MV Diabetes <${fallbackAddress}>`;
+}
+
 const escapeHtml = (v: string) =>
     v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -88,7 +120,7 @@ export async function sendNotification({ kind, subject, fields, replyTo }: Notif
         </div>`;
 
     await getTransporter().sendMail({
-        from: process.env.MAIL_FROM || process.env.SMTP_USER || `MV Diabetes <${to}>`,
+        from: resolveFromAddress(process.env.MAIL_FROM, process.env.SMTP_USER, to),
         to,
         subject: oneLine(subject),
         text,

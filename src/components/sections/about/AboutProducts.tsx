@@ -121,20 +121,20 @@ export default function AboutProducts() {
                         className="relative"
                     >
                         {/* Main card */}
-                        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-border bg-primary-dark aspect-[4/3] sm:aspect-video lg:aspect-[4/3]">
+                        <div className="relative rounded-3xl overflow-hidden shadow-xl border border-border bg-slate-100 aspect-[4/3]">
                             <Image
-                                src="/images/products-hero.jpg"
+                                src="/images/about/footcare.png"
                                 alt="MV Diabetes therapeutic diabetic footwear collection"
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 50vw"
-                                className="object-cover object-center opacity-80 mix-blend-overlay hover:scale-105 transition-transform duration-700"
+                                className="object-cover object-[center_58%] hover:scale-105 transition-transform duration-700"
                             />
                             {/* Gradient overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/30 to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/85 via-primary-dark/15 via-45% to-transparent pointer-events-none" />
 
                             {/* Overlay content */}
-                            <div className="absolute inset-0 flex flex-col justify-end p-7">
-                                <p className="text-white/60 text-xs font-semibold uppercase tracking-widest mb-1">
+                            <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-7">
+                                <p className="text-white/75 text-xs font-semibold uppercase tracking-widest mb-1">
                                     Available via
                                 </p>
                                 <h3 className="text-white text-xl font-bold mb-3">Stepwise Health</h3>
@@ -142,7 +142,7 @@ export default function AboutProducts() {
                                     {['Women\'s Collection', 'Men\'s Collection'].map((tag) => (
                                         <span
                                             key={tag}
-                                            className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-xs font-medium"
+                                            className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs font-medium"
                                         >
                                             {tag}
                                         </span>
@@ -151,19 +151,19 @@ export default function AboutProducts() {
                             </div>
                         </div>
 
-                        {/* Floating stat card */}
-                        <div className="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl border border-border px-5 py-4 flex items-center gap-4 z-10">
-                            <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
+                        {/* Floating stat card — positioned at top-left so it never overlaps the bottom text */}
+                        <div className="absolute -top-4 left-3 sm:-top-5 sm:-left-5 bg-white rounded-2xl shadow-xl border border-border px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-3 sm:gap-4 z-10">
+                            <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0">
                                 <Footprints size={22} className="text-secondary" />
                             </div>
                             <div>
-                                <p className="text-xl font-black text-primary-dark leading-none">Patented</p>
+                                <p className="text-lg sm:text-xl font-black text-primary-dark leading-none">Patented</p>
                                 <p className="text-xs text-text-secondary mt-0.5">Therapeutic Technology</p>
                             </div>
                         </div>
 
-                        {/* Decorative dot grid */}
-                        <div className="absolute -top-5 -right-5 w-28 h-28 rounded-2xl bg-primary-light/10 -z-10" />
+                        {/* Decorative accent */}
+                        <div className="hidden sm:block absolute -bottom-5 -right-5 w-28 h-28 rounded-2xl bg-primary-light/10 -z-10" />
                     </motion.div>
                 </div>
             </div>

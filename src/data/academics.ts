@@ -65,7 +65,7 @@ export const academicData = {
             name: 'Dr. B S Sanjay',
             role: 'Consultant Physician and Diabetologist',
             experience: '19 years of experience in Internal Medicine and Diabetology',
-            image: 'https://mvdiabetes.com/wp-content/uploads/2026/05/Dr-Sanjay-B-S-e1777620789290.png',
+            image: '/images/our-doctors/dr-bs-sanjay.jpg',
             specialInterests: [
                 'Managing complex diabetes cases and complications'
             ],
@@ -83,6 +83,7 @@ export const academicData = {
             name: 'Dr. G. Senthil',
             role: 'Senior Consultant Surgeon',
             experience: '25+ years of clinical and surgical experience',
+            image: '/images/our-doctors/dr-g-senthil.jpg',
             specialInterests: [
                 'Diabetic Foot Surgery',
                 'Plastic & Reconstructive Surgery',
@@ -107,6 +108,7 @@ export const academicData = {
             name: 'Dr. Abishek S.R',
             role: 'Consultant Diabetologist',
             experience: '3+ years of experience in Diabetology',
+            image: '/images/our-doctors/dr-abishek-sr.jpg',
             specialInterests: [
                 'Newer forms of diabetes',
                 'Diabetes prevention strategies',
@@ -130,6 +132,7 @@ export const academicData = {
             name: 'Dr. Leela Baid',
             role: 'Consultant Diabetologist',
             experience: '9+ years of experience in Diabetology',
+            image: '/images/our-doctors/dr-leela-baid.jpg',
             specialInterests: [
                 'Type 1 and Type 2 diabetes',
                 'Advanced diabetes technologies',
@@ -158,6 +161,7 @@ export const academicData = {
             name: 'Dr. Uma Mahesh',
             role: 'Senior Consultant Diabetologist\nChief Consultant at Dr. Mahesh Diabetes Centre in association with Diabetacare (UK)',
             experience: '25+ years of experience in Diabetology',
+            image: '/images/our-doctors/dr-uma-mahesh.jpg',
             academicContributions: [
                 'Academic & Teaching Contributions',
                 'Professional Involvement',
@@ -179,6 +183,7 @@ export const academicData = {
             name: 'Dr. Prashanth Arun',
             role: 'Consultant Physician and Diabetologist',
             experience: '12+ years of experience in Internal Medicine and Diabetology',
+            image: '/images/our-doctors/dr-prashanth-arun.jpg',
             specialInterests: [
                 'Internal Medicine and Diabetology special focus'
             ],

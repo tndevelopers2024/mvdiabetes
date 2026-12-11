@@ -48,7 +48,7 @@ export const infrastructureCategories: { id: InfrastructureCategory; label: stri
   { id: 'support-services', label: 'Support Services' },
 ];
 
-const IMG = 'https://mvdiabetes.com/wp-content/uploads/2023/06';
+const IMG = '/images/infrastructure';
 
 // ============================================================
 // ROYAPURAM FACILITIES

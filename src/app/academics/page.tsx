@@ -283,6 +283,7 @@ export default function AcademicsPage() {
                                         <div className="aspect-video bg-black rounded-2xl overflow-hidden relative group">
                                             <video 
                                                 src={video.src} 
+                                                poster="/images/academics/dr_sharuka_thumbnail.jpg"
                                                 controls 
                                                 preload="metadata"
                                                 className="w-full h-full object-cover"

@@ -26,7 +26,7 @@ export default function WhyMVPage() {
             },
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://mvdiabetes.com/logo.png'
+                url: 'https://mvdiabetes.com/images/logo/mv-logo.png'
             }
         }
     };

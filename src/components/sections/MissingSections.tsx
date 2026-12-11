@@ -119,28 +119,28 @@ export function VideoTestimonials() {
             youtubeId: '_uJsoPkGa1M',
             patient: 'Mr. Subramanian',
             issue: 'Diabetic Retinopathy',
-            thumbnail: 'https://img.youtube.com/vi/_uJsoPkGa1M/hqdefault.jpg'
+            thumbnail: '/images/videos/_uJsoPkGa1M.jpg'
         },
         {
             id: 2,
             youtubeId: 'aYXfpmniT-s',
             patient: 'Overseas Patient',
             issue: 'Patient Feedback',
-            thumbnail: 'https://img.youtube.com/vi/aYXfpmniT-s/hqdefault.jpg'
+            thumbnail: '/images/videos/aYXfpmniT-s.jpg'
         },
         {
             id: 3,
             youtubeId: 'CY-LRxHsPMY',
             patient: 'Mr. Y.G. Mahendra',
             issue: 'Diabetes Awareness',
-            thumbnail: 'https://img.youtube.com/vi/CY-LRxHsPMY/hqdefault.jpg'
+            thumbnail: '/images/videos/CY-LRxHsPMY.jpg'
         },
         {
             id: 4,
             youtubeId: 'dn2Wfh4IKoQ',
             patient: 'Mr. Innocent',
             issue: 'Guest Speech',
-            thumbnail: 'https://img.youtube.com/vi/dn2Wfh4IKoQ/hqdefault.jpg'
+            thumbnail: '/images/videos/dn2Wfh4IKoQ.jpg'
         }
     ];
 

@@ -8,6 +8,7 @@ import { ArrowRight, Quote, MapPin, ChevronLeft, ChevronRight } from 'lucide-rea
 import { testimonials } from '@/data/testimonials';
 import { blogPosts } from '@/data/blogs';
 import { newsEvents } from '@/data/news-events';
+import NewsImagePlaceholder from '@/components/ui/NewsImagePlaceholder';
 
 function TestimonialSlider() {
     const scrollRef = useRef<HTMLDivElement>(null);
@@ -222,13 +223,22 @@ function NewsEventsPreview() {
                         >
                             <Link href={`/news/${event.slug}`} className="block bg-white rounded-2xl border border-border overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all">
                                 <div className="aspect-[16/10] bg-gradient-to-br from-primary/5 to-primary/10 flex items-center justify-center relative overflow-hidden">
-                                    <Image
-                                        src={event.image?.src || '/images/placeholder.png'}
-                                        alt={event.title}
-                                        fill
-                                        sizes="(max-width: 768px) 100vw, 25vw"
-                                        className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                                    />
+                                    {event.image?.status === 'available' && event.image?.src ? (
+                                        <Image
+                                            src={event.image.src}
+                                            alt={event.title}
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, 25vw"
+                                            className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                                        />
+                                    ) : (
+                                        <NewsImagePlaceholder
+                                            title={event.title}
+                                            year={event.year}
+                                            category={event.category}
+                                            className="h-full"
+                                        />
+                                    )}
                                 </div>
                                 <div className="p-4 lg:p-5">
                                     <div className="flex items-center gap-2 mb-2">

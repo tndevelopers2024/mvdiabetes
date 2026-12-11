@@ -80,7 +80,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
             name: 'MV Diabetes',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://mvdiabetes.com/logo.png'
+                url: 'https://mvdiabetes.com/images/logo/mv-logo.png'
             }
         }
     };

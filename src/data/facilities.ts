@@ -44,7 +44,7 @@ export type FacilityItem = {
 };
 
 const SOURCE_URL = 'https://mvdiabetes.com/facilities/';
-const UPLOADS = 'https://mvdiabetes.com/wp-content/uploads';
+const UPLOADS = '/images/facilities';
 
 // ============================================================
 // UI NAVIGATION CATEGORIES

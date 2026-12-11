@@ -7889,7 +7889,7 @@ It's important to remember that what's normal for the general population may not
 
 **Regular Check-Ups**: Regular visits to your healthcare provider can help track your blood sugar values and adjust your care plan as needed.
 
-![Target blood sugar chart for diabetics and prediabetics](https://mvdiabetes.com/wp-content/uploads/2024/04/Target-blood-sugar-chart-for-diabetics-and-prediabetics.jpg)
+![Target blood sugar chart for diabetics and prediabetics](/images/blogs/target-blood-sugar-chart-for-diabetics-and-prediabetics.jpg)
 
 ## Conclusion:
 

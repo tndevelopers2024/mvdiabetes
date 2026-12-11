@@ -37,8 +37,8 @@ export const academicData = {
             duration: '2 years – Post MBBS\n1 year – Post MD/DNB (Gen Medicine)',
             mode: 'Full Time',
             intake: 'June and December',
-            applicationUrl: 'https://mvdiabetes.com/wp-content/uploads/2023/05/RSSDI-Prospectus-Jan-2023-15-16.pdf',
-            prospectusUrl: 'https://mvdiabetes.com/wp-content/uploads/2023/05/RSSDI-Prospectus-Jan-2023_compressed.pdf'
+            applicationUrl: '/reports/academics/RSSDI-Prospectus-Jan-2023-15-16.pdf',
+            prospectusUrl: '/reports/academics/RSSDI-Prospectus-Jan-2023_compressed.pdf'
         },
         {
             id: 'fellowship',
@@ -46,15 +46,15 @@ export const academicData = {
             duration: '2 years – Post MBBS',
             mode: 'Full Time',
             admission: 'Entrance Examination & Interview',
-            applicationUrl: 'https://mvdiabetes.com/wp-content/uploads/2023/05/FCD-Registration-Form-JUNE-2022.pdf'
+            applicationUrl: '/reports/academics/FCD-Registration-Form-JUNE-2022.pdf'
         }
     ] as AcademicCourse[],
     
-    awardImage: 'https://mvdiabetes.com/wp-content/uploads/2023/06/AWARD-1-400-X-500.jpg',
+    awardImage: '/images/academics/award-1-400-x-500.jpg',
     
     videos: [
         {
-            src: 'https://mvdiabetes.com/wp-content/uploads/2023/10/Dr.-Sharuka.mp4',
+            src: '/videos/dr-sharuka.mp4',
             title: 'Dr. Sharuka Testimonial'
         }
     ],

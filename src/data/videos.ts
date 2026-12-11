@@ -26,7 +26,7 @@ export const videos: VideoItem[] = [
         category: 'Patient Stories',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/cZ6jddmqUGY?si=y3YObEBUojodHI3j',
-        thumbnailUrl: 'https://img.youtube.com/vi/cZ6jddmqUGY/hqdefault.jpg',
+        thumbnailUrl: '/images/videos/cZ6jddmqUGY.jpg',
         isFeatured: true
     },
     {
@@ -35,7 +35,7 @@ export const videos: VideoItem[] = [
         category: 'Patient Stories',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/aSYcnHoS9gI?si=GZ0d8-dtcYsWXCMW',
-        thumbnailUrl: 'https://img.youtube.com/vi/aSYcnHoS9gI/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/aSYcnHoS9gI.jpg'
     },
     {
         id: 'oW8rgO55FHg',
@@ -43,7 +43,7 @@ export const videos: VideoItem[] = [
         category: 'Legacy & History',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/oW8rgO55FHg?si=wSlBmL7vDHZ-EpPu',
-        thumbnailUrl: 'https://img.youtube.com/vi/oW8rgO55FHg/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/oW8rgO55FHg.jpg'
     },
     {
         id: 'Q3Ur-hqjoQ0',
@@ -51,7 +51,7 @@ export const videos: VideoItem[] = [
         category: 'Legacy & History',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/Q3Ur-hqjoQ0?si=fSRDAl_J98gNwEvN',
-        thumbnailUrl: 'https://img.youtube.com/vi/Q3Ur-hqjoQ0/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/Q3Ur-hqjoQ0.jpg'
     },
     {
         id: '25v9mVSXawQ',
@@ -59,7 +59,7 @@ export const videos: VideoItem[] = [
         category: 'Events',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/25v9mVSXawQ',
-        thumbnailUrl: 'https://img.youtube.com/vi/25v9mVSXawQ/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/25v9mVSXawQ.jpg'
     },
     {
         id: 'Pp7Rf2EVduk',
@@ -67,7 +67,7 @@ export const videos: VideoItem[] = [
         category: 'Education',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/Pp7Rf2EVduk',
-        thumbnailUrl: 'https://img.youtube.com/vi/Pp7Rf2EVduk/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/Pp7Rf2EVduk.jpg'
     },
     {
         id: 'sZtOFw-GIaM',
@@ -75,7 +75,7 @@ export const videos: VideoItem[] = [
         category: 'Media Coverage',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/sZtOFw-GIaM',
-        thumbnailUrl: 'https://img.youtube.com/vi/sZtOFw-GIaM/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/sZtOFw-GIaM.jpg'
     },
     {
         id: 'yGK5gcB9lgA',
@@ -83,7 +83,7 @@ export const videos: VideoItem[] = [
         category: 'Media Coverage',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/yGK5gcB9lgA',
-        thumbnailUrl: 'https://img.youtube.com/vi/yGK5gcB9lgA/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/yGK5gcB9lgA.jpg'
     },
     {
         id: 'u13yp8DWaDo',
@@ -91,7 +91,7 @@ export const videos: VideoItem[] = [
         category: 'Media Coverage',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/u13yp8DWaDo',
-        thumbnailUrl: 'https://img.youtube.com/vi/u13yp8DWaDo/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/u13yp8DWaDo.jpg'
     },
     {
         id: '-XnynHMWP2o',
@@ -99,7 +99,7 @@ export const videos: VideoItem[] = [
         category: 'Media Coverage',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/-XnynHMWP2o',
-        thumbnailUrl: 'https://img.youtube.com/vi/-XnynHMWP2o/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/-XnynHMWP2o.jpg'
     },
     {
         id: 'hZYrlo8aYtc',
@@ -107,7 +107,7 @@ export const videos: VideoItem[] = [
         category: 'Media Coverage',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/hZYrlo8aYtc',
-        thumbnailUrl: 'https://img.youtube.com/vi/hZYrlo8aYtc/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/hZYrlo8aYtc.jpg'
     },
     {
         id: '8mHy9vsNKz8',
@@ -115,7 +115,7 @@ export const videos: VideoItem[] = [
         category: 'Media Coverage',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/8mHy9vsNKz8',
-        thumbnailUrl: 'https://img.youtube.com/vi/8mHy9vsNKz8/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/8mHy9vsNKz8.jpg'
     },
     {
         id: 'wF1wTKOOAZQ',
@@ -123,7 +123,7 @@ export const videos: VideoItem[] = [
         category: 'Events',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/wF1wTKOOAZQ',
-        thumbnailUrl: 'https://img.youtube.com/vi/wF1wTKOOAZQ/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/wF1wTKOOAZQ.jpg'
     },
     {
         id: '3PEutcVgie8',
@@ -131,7 +131,7 @@ export const videos: VideoItem[] = [
         category: 'MV Diabetes',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/3PEutcVgie8',
-        thumbnailUrl: 'https://img.youtube.com/vi/3PEutcVgie8/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/3PEutcVgie8.jpg'
     },
     {
         id: '0zcoWbXaJms',
@@ -139,7 +139,7 @@ export const videos: VideoItem[] = [
         category: 'MV Diabetes',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/0zcoWbXaJms',
-        thumbnailUrl: 'https://img.youtube.com/vi/0zcoWbXaJms/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/0zcoWbXaJms.jpg'
     },
     {
         id: 'OkBm-Za0CMw',
@@ -147,7 +147,7 @@ export const videos: VideoItem[] = [
         category: 'MV Diabetes',
         provider: 'youtube',
         youtubeUrl: 'https://youtu.be/OkBm-Za0CMw',
-        thumbnailUrl: 'https://img.youtube.com/vi/OkBm-Za0CMw/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/OkBm-Za0CMw.jpg'
     },
     {
         id: '25v9mVSXawQ_dup',
@@ -155,7 +155,7 @@ export const videos: VideoItem[] = [
         category: 'Events',
         provider: 'youtube',
         youtubeUrl: 'https://www.youtube.com/watch?v=25v9mVSXawQ',
-        thumbnailUrl: 'https://img.youtube.com/vi/25v9mVSXawQ/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/25v9mVSXawQ.jpg'
     },
     {
         id: 'ZVEU2QhPoZI',
@@ -163,6 +163,6 @@ export const videos: VideoItem[] = [
         category: 'Events',
         provider: 'youtube',
         youtubeUrl: 'https://www.youtube.com/watch?v=ZVEU2QhPoZI',
-        thumbnailUrl: 'https://img.youtube.com/vi/ZVEU2QhPoZI/hqdefault.jpg'
+        thumbnailUrl: '/images/videos/ZVEU2QhPoZI.jpg'
     }
 ];
